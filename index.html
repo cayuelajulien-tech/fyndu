@@ -4,72 +4,387 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fyndu — trouve ce qui te ressemble</title>
-<meta name="description" content="fyndu analyse ton style à partir de tes photos et te propose des vêtements, chaussures, accessoires et objets déco qui te ressemblent, sur plusieurs boutiques à la fois.">
+<meta name="description" content="fyndu analyse ton style à partir de tes photos et te propose des vêtements, chaussures, bijoux, accessoires et objets déco qui te ressemblent, sur plusieurs boutiques à la fois.">
 <meta property="og:title" content="fyndu — trouve ce qui te ressemble">
 <meta property="og:description" content="L'application qui comprend ton style et cherche pour toi sur plusieurs boutiques à la fois.">
+<meta property="og:image" content="https://cayuelajulien-tech.github.io/fyndu/img/woman_street_style_outfit.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 112 78' role='img' aria-label='Logo fyndu'%3E%3Cpath d='M43.3 17.7 C35.2 16.2 33.6 1.3 43.3 0.3 C48.9 0.0 50.3 4.1 50.3 8.6 C51.7 3.8 52.4 0.0 57.8 0.3 C66.4 0.9 64.9 10.6 58.3 15.6 C55.6 20.6 52.8 24.3 50.3 31.0 L6.9 55.7 Q0.8 58.9 1.0 65.3 L99.0 65.3 Q99.2 58.9 93.1 55.7 L50.3 31.0' fill='none' stroke='%23C2694A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#FCFBFA;--card:#fff;--sand:#F2EFEB;--tint:#F8ECE6;--accent:#C2694A;--clay:#9E5A42;--cacao:#5A3A2B;--ink:#201D1B;--soft:#8B8681;--line:#E8E5E1}
+  :root{--bg:#FCFBFA;--card:#fff;--sand:#F2EFEB;--tint:#F8ECE6;--accent:#C2694A;--clay:#9E5A42;--cacao:#5A3A2B;--ink:#201D1B;--soft:#8B8681;--line:#E8E5E1;--body:#4a4440}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  header{padding:72px 0 56px;text-align:center}
-  .logo{width:150px;height:auto}
-  h1{font-size:56px;letter-spacing:-1px;margin:20px 0 4px;color:var(--cacao)}
-  .tag{font-size:22px;color:var(--accent);margin:0 0 20px;font-weight:600}
-  .lead{max-width:640px;margin:0 auto;font-size:18px;color:#4a4440}
-  .badge{display:inline-block;margin-top:28px;padding:10px 20px;border-radius:999px;background:var(--tint);color:var(--clay);font-weight:700}
-  section{padding:48px 0;border-top:1px solid var(--line)}
-  h2{font-size:28px;color:var(--cacao);margin:0 0 24px;text-align:center}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-  .card h3{margin:0 0 8px;font-size:19px;color:var(--ink)}
-  .card p{margin:0;color:#5c5651}
-  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:12px}
-  .about{max-width:680px;margin:0 auto;text-align:center;color:#4a4440}
-  footer{padding:32px 0 48px;text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
-  @media(max-width:600px){h1{font-size:44px}.tag{font-size:19px}header{padding-top:48px}}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .serif{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.5px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(252,251,250,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;color:var(--cacao)}
+  .brand svg{width:38px;height:auto}
+  .links{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}
+  .links a{text-decoration:none;color:var(--body)}
+  .links a:hover{color:var(--accent)}
+  .pill{display:inline-block;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none}
+
+  /* hero */
+  .hero{padding:64px 0 72px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--clay);font-weight:700;font-size:14px;margin-bottom:20px}
+  .hero h1{font-size:60px;line-height:1.05;margin:0 0 20px;color:var(--cacao)}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lead{font-size:19px;color:var(--body);margin:0 0 28px;max-width:520px}
+  .stores{display:flex;gap:12px;flex-wrap:wrap}
+  .store{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;line-height:1.2}
+  .store b{display:block;font-size:16px}
+  .store svg{width:22px;height:22px;fill:#fff}
+  .hero-note{margin-top:14px;font-size:14px;color:var(--soft)}
+
+  .visual{position:relative;height:600px}
+  .photo-main{position:absolute;right:0;top:0;width:72%;height:560px;border-radius:28px;object-fit:cover;box-shadow:0 30px 60px -30px rgba(90,58,43,.45)}
+  .float{position:absolute;background:#fff;border-radius:18px;box-shadow:0 18px 40px -18px rgba(32,29,27,.35);padding:12px;display:flex;gap:12px;align-items:center}
+  .float img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+  .float small{display:block;color:var(--soft);font-size:12px;line-height:1.3}
+  .float strong{font-size:14px;line-height:1.3}
+  .match{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--clay);font-size:12px;font-weight:800}
+  .f1{left:0;top:70px;width:250px}
+  .f2{left:20px;bottom:60px;width:270px}
+  .f3{right:-8px;bottom:0;width:220px;flex-direction:column;align-items:flex-start;gap:6px}
+  .bar{height:8px;border-radius:9px;background:var(--sand);width:100%;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+  .row{display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:700;color:var(--body)}
+
+  /* sections */
+  section{padding:88px 0}
+  .alt{background:var(--sand)}
+  .head{text-align:center;max-width:680px;margin:0 auto 48px}
+  .head .kicker{color:var(--accent);font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+  h2{font-size:42px;line-height:1.15;color:var(--cacao);margin:8px 0 14px}
+  .head p{color:var(--body);font-size:18px;margin:0}
+
+  /* phones */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .step{text-align:center}
+  .step h3{font-size:21px;margin:26px 0 8px;color:var(--ink)}
+  .step p{color:var(--body);margin:0 auto;max-width:300px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:2px}
+  .phone{width:250px;height:510px;margin:0 auto;border-radius:40px;background:var(--ink);padding:10px;box-shadow:0 30px 60px -30px rgba(32,29,27,.55)}
+  .screen{width:100%;height:100%;border-radius:31px;background:var(--bg);overflow:hidden;position:relative;padding:34px 14px 14px;text-align:left}
+  .screen:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:var(--ink)}
+  .s-title{font-weight:800;font-size:16px;color:var(--cacao);margin:4px 0 2px}
+  .s-sub{font-size:11px;color:var(--soft);margin-bottom:10px}
+  .s-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .s-grid img{width:100%;height:118px;object-fit:cover;border-radius:12px}
+  .s-add{height:118px;border-radius:12px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:28px;font-weight:300}
+  .s-btn{margin-top:10px;background:var(--accent);color:#fff;text-align:center;border-radius:12px;padding:10px;font-weight:800;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+  .chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--tint);color:var(--clay)}
+  .chip.n{background:var(--sand);color:var(--body)}
+  .s-hero{height:150px;border-radius:16px;object-fit:cover;width:100%}
+  .s-bars{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .s-bars .row{font-size:11px}
+  .prod{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;margin-bottom:7px}
+  .prod img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+  .prod b{display:block;font-size:12px;line-height:1.25}
+  .prod small{display:block;font-size:10.5px;color:var(--soft)}
+  .prod .match{font-size:10px;margin-top:3px}
+  .search{background:var(--sand);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--soft);margin-bottom:10px}
+
+  /* styles */
+  .styles{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .style{position:relative;border-radius:24px;overflow:hidden;background:#fff;grid-column:span 2;min-height:420px;color:#fff}
+  .style.big{grid-column:span 3;min-height:460px}
+  .style>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .style:hover>img{transform:scale(1.04)}
+  .style:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,29,27,0) 30%,rgba(32,29,27,.82) 100%)}
+  .style .txt{position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:2}
+  .style h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px}
+  .style p{margin:0 0 12px;font-size:15px;opacity:.92;max-width:420px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .style>img.thumb{position:absolute;top:18px;right:18px;left:auto;bottom:auto;inset:18px 18px auto auto;width:84px;height:110px;border-radius:14px;object-fit:cover;border:3px solid #fff;z-index:2;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+  .flist{display:grid;gap:16px}
+  .fitem{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+  .ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .fitem h3{margin:0 0 4px;font-size:18px}
+  .fitem p{margin:0;color:var(--body);font-size:15px}
+  .swipe{position:relative;height:300px;margin-top:6px}
+  .swipe .c{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(32,29,27,.4)}
+  .swipe .c img{width:100%;height:100%;object-fit:cover}
+  .swipe .c1{transform:rotate(-6deg) translateX(-8px) scale(.94);opacity:.9}
+  .swipe .c2{transform:rotate(4deg) translateX(6px) scale(.97)}
+  .swipe .c3 .lbl{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--ink)}
+  .swipe .c3 .lbl b{display:block;font-size:13px}
+  .acts{display:flex;justify-content:center;gap:22px;margin-top:14px}
+  .acts span{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 14px -8px rgba(0,0,0,.3)}
+  .acts .y{color:var(--accent)} .acts .n2{color:var(--soft)}
+
+  /* brands */
+  .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .bcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+  .bcard h3{margin:0 0 8px;font-size:18px;color:var(--cacao)}
+  .bcard p{margin:0;color:var(--body);font-size:15px}
+  .cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+  .cats span{padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--body);font-size:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mosaic img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+  .mosaic img:first-child{grid-row:span 2;height:452px}
+  .about p{color:var(--body);font-size:17px}
+  .about h2{text-align:left}
+
+  .cta{text-align:center;padding:80px 24px;background:var(--cacao);color:#fff;border-radius:32px;margin:0 24px}
+  .cta h2{color:#fff}
+  .cta p{color:#eaded6;font-size:18px;max-width:560px;margin:0 auto 26px}
+  .cta .stores{justify-content:center}
+  .cta .store{background:#fff;color:var(--ink)}
+  .cta .store svg{fill:var(--ink)}
+
+  footer{padding:48px 0;text-align:center;color:var(--soft);font-size:14px}
+  footer .brand{justify-content:center;margin-bottom:10px}
+
+  @media(max-width:980px){
+    .hero .wrap,.feat,.about{grid-template-columns:1fr}
+    .visual{height:560px;max-width:520px;margin:0 auto;width:100%}
+    .steps{grid-template-columns:1fr;gap:56px}
+    .styles{grid-template-columns:1fr 1fr}
+    .style,.style.big{grid-column:span 1;min-height:380px}
+    .brands{grid-template-columns:1fr 1fr}
+    .links a:not(.pill){display:none}
+  }
+  @media(max-width:600px){
+    .hero{padding-top:36px}
+    .hero h1{font-size:42px}
+    h2{font-size:32px}
+    section{padding:64px 0}
+    .visual{height:500px}
+    .photo-main{width:78%;height:460px}
+    .f1{width:220px;top:40px}.f2{width:230px;bottom:175px;left:0}.f3{width:190px}
+    .styles,.brands{grid-template-columns:1fr}
+    .mosaic img{height:160px}.mosaic img:first-child{height:332px}
+    .cta{margin:0 12px;padding:56px 20px}
+  }
 </style>
 </head>
 <body>
-<header class="wrap">
-  <svg class="logo" viewBox="-6 -6 112 78" role="img" aria-label="Logo fyndu"><path d="M43.3 17.7 C35.2 16.2 33.6 1.3 43.3 0.3 C48.9 0.0 50.3 4.1 50.3 8.6 C51.7 3.8 52.4 0.0 57.8 0.3 C66.4 0.9 64.9 10.6 58.3 15.6 C55.6 20.6 52.8 24.3 50.3 31.0 L6.9 55.7 Q0.8 58.9 1.0 65.3 L99.0 65.3 Q99.2 58.9 93.1 55.7 L50.3 31.0" fill="none" stroke="#C2694A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h1>fyndu</h1>
-  <p class="tag">Trouve ce qui te ressemble.</p>
-  <p class="lead">fyndu est une application mobile qui comprend ton style vestimentaire à partir de tes propres photos, puis cherche pour toi des vêtements, chaussures, bijoux, accessoires et objets déco qui te correspondent, sur plusieurs boutiques en ligne à la fois.</p>
-  <span class="badge">Bientôt sur iOS et Android</span>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="-6 -6 112 78" aria-hidden="true"><path d="M43.3 17.7 C35.2 16.2 33.6 1.3 43.3 0.3 C48.9 0.0 50.3 4.1 50.3 8.6 C51.7 3.8 52.4 0.0 57.8 0.3 C66.4 0.9 64.9 10.6 58.3 15.6 C55.6 20.6 52.8 24.3 50.3 31.0 L6.9 55.7 Q0.8 58.9 1.0 65.3 L99.0 65.3 Q99.2 58.9 93.1 55.7 L50.3 31.0" fill="none" stroke="#C2694A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>fyndu</a>
+    <div class="links">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#styles">Les styles</a>
+      <a href="#marques">Pour les marques</a>
+      <a class="pill" href="#bientot">Bientôt disponible</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Ton assistant shopping personnel, guidé par ton style</span>
+      <h1 class="serif">Trouve ce qui <em>te ressemble.</em></h1>
+      <p class="lead">fyndu comprend ton style à partir de tes propres photos, puis cherche pour toi des vêtements, chaussures, bijoux, sacs et objets déco qui te correspondent, sur plusieurs boutiques en ligne à la fois.</p>
+      <div class="stores">
+        <div class="store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span>Bientôt sur<b>l'App Store</b></span></div>
+        <div class="store"><svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.2.9.4 1.2l10.1-10.2L3.6 1.8zm11.5 11.6 2.8 2.8-11.9 6.8 9.1-9.6zm0-2.8L6 1 17.9 7.8l-2.8 2.8zm6 1.4c0 .5-.3 1-.8 1.3l-2.7 1.5-3-3 3-3 2.7 1.5c.5.3.8.8.8 1.7z"/></svg><span>Bientôt sur<b>Google Play</b></span></div>
+      </div>
+      <p class="hero-note">Application en cours de finalisation, lancement en France.</p>
+    </div>
+    <div class="visual" aria-label="Aperçu de l'application fyndu">
+      <img class="photo-main" src="img/woman_street_style_outfit.webp" alt="Tenue street style aux tons neutres">
+      <div class="float f1"><img src="img/leather_crossbody_bag.webp" alt=""><div><small>Sac bandoulière cuir</small><strong>Assorti à ton style</strong><br><span class="match">96 % ton style</span></div></div>
+      <div class="float f2"><img src="img/camel_leather_ankle_boots.webp" alt=""><div><small>Bottines camel</small><strong>Trouvées sur 3 boutiques</strong><br><span class="match">92 % ton style</span></div></div>
+      <div class="float f3"><strong>Ton profil de style</strong>
+        <div class="row"><span>Minimal chic</span><span>42 %</span></div><div class="bar"><i style="width:42%"></i></div>
+        <div class="row"><span>Parisienne</span><span>31 %</span></div><div class="bar"><i style="width:31%"></i></div>
+        <div class="row"><span>Casual</span><span>27 %</span></div><div class="bar"><i style="width:27%"></i></div>
+      </div>
+    </div>
+  </div>
 </header>
 
-<section>
+<section id="comment" class="alt">
   <div class="wrap">
-    <h2>Comment ça marche</h2>
-    <div class="grid">
-      <div class="card"><div class="num">1</div><h3>Ajoute tes photos</h3><p>Tes tenues, ton dressing, tes inspirations. Chaque photo est analysée par l'IA pour comprendre ton style réel, pas seulement des mots-clés.</p></div>
-      <div class="card"><div class="num">2</div><h3>Ton profil de style évolue</h3><p>fyndu construit un profil de style qui s'affine avec le temps et selon les saisons.</p></div>
-      <div class="card"><div class="num">3</div><h3>Découvre des produits pour toi</h3><p>Une seule recherche, plusieurs boutiques partenaires : fyndu compare et te montre ce qui correspond vraiment à ton style.</p></div>
+    <div class="head">
+      <span class="kicker">Comment ça marche</span>
+      <h2 class="serif">Ton style, compris en trois gestes</h2>
+      <p>Pas de questionnaire interminable : fyndu apprend de tes vraies tenues et de ce qui t'inspire.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="s-title">Mon dressing</div>
+          <div class="s-sub">Ajoute tes tenues et tes inspirations</div>
+          <div class="s-grid">
+            <img src="img/woman_trench_coat.webp" alt="">
+            <img src="img/woman_denim_jacket_street.webp" alt="">
+            <img src="img/folded_ribbed_sweater.webp" alt="">
+            <div class="s-add">+</div>
+          </div>
+          <div class="s-btn">Analyser mon style</div>
+        </div></div>
+        <h3><span class="num">1</span>Ajoute tes photos</h3>
+        <p>Tes tenues, ton dressing, tes inspirations. Chaque photo est analysée pour comprendre ton style réel, pas seulement des mots-clés.</p>
+      </div>
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="s-title">Ton profil de style</div>
+          <div class="s-sub">Mis à jour cette saison</div>
+          <img class="s-hero" src="img/woman_portrait_freckles_blazer.webp" alt="">
+          <div class="chips"><span class="chip">Tons naturels</span><span class="chip">Coupes droites</span><span class="chip n">Cuir</span><span class="chip n">Maille</span><span class="chip n">Or fin</span></div>
+          <div class="s-bars">
+            <div class="row"><span>Minimal chic</span><span>42 %</span></div><div class="bar"><i style="width:42%"></i></div>
+            <div class="row"><span>Parisienne</span><span>31 %</span></div><div class="bar"><i style="width:31%"></i></div>
+            <div class="row"><span>Casual</span><span>27 %</span></div><div class="bar"><i style="width:27%"></i></div>
+          </div>
+        </div></div>
+        <h3><span class="num">2</span>Ton profil évolue</h3>
+        <p>fyndu construit un profil de style qui s'affine avec le temps, au fil des saisons et de tes envies.</p>
+      </div>
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="s-title">Pour toi</div>
+          <div class="search">« blazer pour le bureau »</div>
+          <div class="prod"><img src="img/oversized_blazer_hanger.webp" alt=""><div><b>Blazer oversize beige</b><small>Boutique partenaire</small><span class="match">95 % ton style</span></div></div>
+          <div class="prod"><img src="img/white_leather_sneakers.webp" alt=""><div><b>Baskets cuir blanc</b><small>Boutique partenaire</small><span class="match">91 % ton style</span></div></div>
+          <div class="prod"><img src="img/gold_chain_pearl_pendant.webp" alt=""><div><b>Collier chaîne et perle</b><small>Boutique partenaire</small><span class="match">88 % ton style</span></div></div>
+          <div class="prod"><img src="img/leather_crossbody_bag.webp" alt=""><div><b>Sac bandoulière cuir</b><small>Boutique partenaire</small><span class="match">86 % ton style</span></div></div>
+        </div></div>
+        <h3><span class="num">3</span>Découvre ce qui te va</h3>
+        <p>Une seule recherche, plusieurs boutiques : fyndu compare et te montre ce qui correspond vraiment à ton style.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="styles">
   <div class="wrap">
-    <h2>Ce que tu peux faire</h2>
-    <div class="grid">
-      <div class="card"><h3>Emprunter un style</h3><p>Suis d'autres membres et mélange leur style au tien pour chercher autrement.</p></div>
-      <div class="card"><h3>Le swipe du jour</h3><p>Un petit jeu quotidien : swipe des pièces pour découvrir de nouvelles idées.</p></div>
-      <div class="card"><h3>Dressing, inspirations, wishlist</h3><p>Range ce que tu as, ce qui t'inspire et ce que tu veux, en public ou en privé.</p></div>
-      <div class="card"><h3>Une communauté</h3><p>Profils, comptes suivis et une carte du monde des styles.</p></div>
+    <div class="head">
+      <span class="kicker">Les styles fyndu</span>
+      <h2 class="serif">Chaque style a ses pièces</h2>
+      <p>fyndu reconnaît les grandes familles de style et les mélange comme toi : on est rarement 100 % d'un seul univers.</p>
+    </div>
+    <div class="styles">
+      <article class="style big">
+        <img src="img/woman_portrait_freckles_blazer.webp" alt="Portrait en blazer aux tons naturels" loading="lazy">
+        <img class="thumb" src="img/oversized_blazer_hanger.webp" alt="" loading="lazy">
+        <div class="txt"><h3>Minimal chic</h3><p>Des lignes nettes, des matières nobles et une palette douce.</p><div class="tags"><span>Blazer oversize</span><span>Chemise popeline</span><span>Or fin</span></div></div>
+      </article>
+      <article class="style big">
+        <img src="img/woman_trench_coat.webp" alt="Trench beige en ville" loading="lazy">
+        <img class="thumb" src="img/camel_leather_ankle_boots.webp" alt="" loading="lazy">
+        <div class="txt"><h3>Parisienne</h3><p>Le trench, la bottine camel et ce qu'il faut de nonchalance.</p><div class="tags"><span>Trench</span><span>Bottines cuir</span><span>Marinière</span></div></div>
+      </article>
+      <article class="style">
+        <img src="img/woman_denim_jacket_street.webp" alt="Veste en jean en ville" loading="lazy">
+        <img class="thumb" src="img/denim_jacket_hanger.webp" alt="" loading="lazy">
+        <div class="txt"><h3>Casual</h3><p>Le denim et les basiques qu'on porte tous les jours.</p><div class="tags"><span>Veste en jean</span><span>Baskets</span></div></div>
+      </article>
+      <article class="style">
+        <img src="img/woman_summer_dress_straw_bag.webp" alt="Robe d'été et panier en paille" loading="lazy">
+        <img class="thumb" src="img/midi_dress_on_hanger.webp" alt="" loading="lazy">
+        <div class="txt"><h3>Bohème</h3><p>Robes fluides, paille et soleil.</p><div class="tags"><span>Robe midi</span><span>Panier</span></div></div>
+      </article>
+      <article class="style">
+        <img src="img/woman_portrait_sweater.webp" alt="Portrait en pull doux" loading="lazy">
+        <img class="thumb" src="img/folded_ribbed_sweater.webp" alt="" loading="lazy">
+        <div class="txt"><h3>Cocooning</h3><p>Maille, tons crème et confort assumé.</p><div class="tags"><span>Pull côtelé</span><span>Cachemire</span></div></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section>
+<section class="alt">
+  <div class="wrap feat">
+    <div>
+      <div class="head" style="text-align:left;margin:0 0 32px">
+        <span class="kicker">Ce que tu peux faire</span>
+        <h2 class="serif">Plus qu'un moteur de recherche</h2>
+      </div>
+      <div class="flist">
+        <div class="fitem"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><div><h3>Emprunter un style</h3><p>Suis d'autres membres et mélange leur style au tien pour chercher autrement.</p></div></div>
+        <div class="fitem"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.5 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></div><div><h3>Le swipe du jour</h3><p>Un petit jeu quotidien : swipe des pièces et affine ton profil en t'amusant.</p></div></div>
+        <div class="fitem"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div><h3>Dressing, inspirations, wishlist</h3><p>Range ce que tu as, ce qui t'inspire et ce que tu veux, en public ou en privé.</p></div></div>
+        <div class="fitem"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><h3>Une communauté</h3><p>Profils, comptes suivis et une carte du monde des styles.</p></div></div>
+      </div>
+    </div>
+    <div class="phone" style="width:290px;height:590px">
+      <div class="screen">
+        <div class="s-title">Le swipe du jour</div>
+        <div class="s-sub">12 pièces choisies pour toi aujourd'hui</div>
+        <div class="swipe">
+          <div class="c c1"><img src="img/terracotta_vase_pampas.webp" alt=""></div>
+          <div class="c c2"><img src="img/midi_dress_on_hanger.webp" alt=""></div>
+          <div class="c c3"><img src="img/denim_jacket_hanger.webp" alt=""><div class="lbl"><b>Veste en jean délavée</b>Casual · 89 % ton style</div></div>
+        </div>
+        <div class="acts"><span class="n2">✕</span><span class="y">♥</span></div>
+        <div class="s-btn" style="margin-top:14px">Voir des pièces similaires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="marques">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Pour les marques</span>
+      <h2 class="serif">Le bon produit, devant la bonne personne</h2>
+      <p>fyndu oriente ses utilisateurs vers les boutiques partenaires via des liens d'affiliation, au moment où ils cherchent une pièce précise.</p>
+    </div>
+    <div class="brands">
+      <div class="bcard"><h3>Une intention d'achat</h3><p>Les recherches partent d'un besoin réel : une pièce, une tenue, une occasion.</p></div>
+      <div class="bcard"><h3>Un trafic qualifié</h3><p>Chaque produit est proposé parce qu'il correspond au style de la personne.</p></div>
+      <div class="bcard"><h3>Plusieurs boutiques</h3><p>Une vitrine neutre : les marques sont comparées sur la pertinence, pas sur la visibilité payée.</p></div>
+      <div class="bcard"><h3>Contenu soigné</h3><p>Visuels et descriptions des marques respectés, sans promotion trompeuse.</p></div>
+    </div>
+    <div class="cats"><span>Prêt-à-porter femme</span><span>Prêt-à-porter homme</span><span>Chaussures</span><span>Sacs et maroquinerie</span><span>Bijoux</span><span>Accessoires</span><span>Lingerie</span><span>Décoration</span></div>
+  </div>
+</section>
+
+<section class="alt">
   <div class="wrap about">
-    <h2>Le projet</h2>
-    <p>fyndu est créée par Julie et Julien. L'application est en cours de finalisation et sortira prochainement sur l'App Store et Google Play. fyndu met en relation ses utilisateurs avec des boutiques de mode et de décoration via des liens partenaires, pour leur faire gagner du temps et les aider à trouver des pièces qui leur ressemblent.</p>
+    <div class="mosaic">
+      <img src="img/woman_summer_dress_straw_bag.webp" alt="" loading="lazy">
+      <img src="img/terracotta_vase_pampas.webp" alt="" loading="lazy">
+      <img src="img/gold_chain_pearl_pendant.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <span class="kicker" style="color:var(--accent);font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase">Le projet</span>
+      <h2 class="serif">Né de l'envie de faire du shopping autrement</h2>
+      <p>fyndu est créée à Paris par Julie et Julien. L’idée : plutôt que d’ouvrir dix onglets pour trouver la bonne pièce, laisser fyndu apprendre ton style et parcourir les boutiques à ta place.</p>
+      <p>L'application est en cours de finalisation et sortira prochainement sur l'App Store et Google Play.</p>
+    </div>
   </div>
 </section>
 
-<footer>© 2026 fyndu · <a href="privacy.html" style="color:inherit">Politique de confidentialité</a></footer>
+<section id="bientot" style="padding-bottom:40px">
+  <div class="cta">
+    <h2 class="serif">Bientôt dans ta poche</h2>
+    <p>fyndu arrive sur iOS et Android. Ton style mérite mieux qu'une recherche au hasard.</p>
+    <div class="stores">
+      <div class="store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span>Bientôt sur<b>l'App Store</b></span></div>
+      <div class="store"><svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.2.9.4 1.2l10.1-10.2L3.6 1.8zm11.5 11.6 2.8 2.8-11.9 6.8 9.1-9.6zm0-2.8L6 1 17.9 7.8l-2.8 2.8zm6 1.4c0 .5-.3 1-.8 1.3l-2.7 1.5-3-3 3-3 2.7 1.5c.5.3.8.8.8 1.7z"/></svg><span>Bientôt sur<b>Google Play</b></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><svg viewBox="-6 -6 112 78" aria-hidden="true" style="width:30px"><path d="M43.3 17.7 C35.2 16.2 33.6 1.3 43.3 0.3 C48.9 0.0 50.3 4.1 50.3 8.6 C51.7 3.8 52.4 0.0 57.8 0.3 C66.4 0.9 64.9 10.6 58.3 15.6 C55.6 20.6 52.8 24.3 50.3 31.0 L6.9 55.7 Q0.8 58.9 1.0 65.3 L99.0 65.3 Q99.2 58.9 93.1 55.7 L50.3 31.0" fill="none" stroke="#C2694A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>fyndu</div>
+  © 2026 fyndu · <a href="privacy.html">Politique de confidentialité</a>
+</footer>
+
 </body>
 </html>
